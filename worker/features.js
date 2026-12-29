@@ -11,7 +11,7 @@ export const commands = new Map([
 
 export async function collect(format, target, run, previous) {
   const raw = await run(commands.get(format), target)
-  if (format === 'tables') return extract(raw, {model:await readFile('node_modules/@context-dot-dev/tablextract/models/cursed.bin')})
+  if (format === 'tables') return extract(raw, {model:await readFile(new URL('./node_modules/@context-dot-dev/tablextract/models/cursed.bin',import.meta.url))})
   if (format === 'changes') {
     const hash = createHash('sha256').update(raw).digest('hex')
     return {hash, changed: previous == null ? null : previous !== hash}

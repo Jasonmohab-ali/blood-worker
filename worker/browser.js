@@ -1,12 +1,12 @@
 import {spawn} from 'node:child_process'
 import {randomBytes,randomInt} from 'node:crypto'
-import {join} from 'node:path'
+import {createRequire} from 'node:module'
 import {once} from 'node:events'
 
 export async function browser(cwd) {
   const port = randomInt(20000,60000)
   const token = randomBytes(32).toString('hex')
-  const binary = join(process.cwd(),'node_modules/@context-dot-dev/blood-browser-linux-x64/bin/blood-browser')
+  const binary = createRequire(import.meta.url).resolve('@context-dot-dev/blood-browser-linux-x64/bin/blood-browser')
   const proc = spawn(binary,['serve','--port',String(port),'-j','1'],{
     cwd,env:{HOME:cwd,TMPDIR:cwd,BLOOD_BROWSER_TOKEN:token},stdio:['ignore','pipe','pipe']
   })

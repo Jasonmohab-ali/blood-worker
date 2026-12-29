@@ -37,7 +37,7 @@ export default async function render(req, res) {
     res.setHeader('Content-Type','application/json; charset=utf-8')
     return res.status(200).end(result)
   } catch (e) {
-    console.error('Browser error', e.code, e.signal)
+    console.error('Browser error', e.code, e.signal, e.path, process.cwd(), import.meta.url)
     return res.status(e.killed || e.code === 5 ? 504 : 502).json({error:'Render failed'})
   } finally {
     await engine?.close()
