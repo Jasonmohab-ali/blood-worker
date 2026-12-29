@@ -31,3 +31,7 @@ Kies Pagina ophalen voor tekst, HTML, Markdown, een screenshot of gestructureerd
 Website crawlen start met een voorstel van 25 pagina’s. Kies zelf een aantal of maak het veld leeg om door te gaan tot de wachtrij leeg is. Houd het tabblad open. Stoppen onderbreekt de browseraanvraag. Een al gestarte serverbatch kan nog doorlopen. Download afgeronde batches als JSONL. Voor grote taken gebruikt de CLI minder browsergeheugen.
 
 Een API-aanroep met format crawl accepteert optioneel maxPages, een positief geheel getal per batch. Gebruik pending en seen voor volgende batches.
+
+## Deployment controleren
+
+Vergelijk de commit op GitHub onder `main` met de broncommit van de productieversie in Vercel. De projectmap is `worker`. De build voert `npm test` uit voordat Vercel de nieuwe versie publiceert.
