@@ -1,4 +1,4 @@
-export async function crawl(target,run,{pending,seen=[]}={}) {
+export async function crawl(target,run,{pending,seen=[],maxPages=Infinity}={}) {
   const queue=new Set()
   const visited=new Set(seen)
   function add(value,base=target){
@@ -13,7 +13,7 @@ export async function crawl(target,run,{pending,seen=[]}={}) {
   const deadline=Date.now()+14000
   let size=0
   for(const url of queue){
-    if(Date.now()>deadline || size>2600000) break
+    if(data.length>=maxPages || Date.now()>deadline || size>2600000) break
     queue.delete(url)
     visited.add(url)
     try{

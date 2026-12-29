@@ -19,6 +19,9 @@ export default async function render(req, res) {
   const target = new URL(url)
   if (!['http:','https:'].includes(target.protocol) || target.username || target.password || /^(localhost|.*\.localhost|127\..*|0\.0\.0\.0|\[::1\])\.?$/i.test(target.hostname))
     return res.status(403).json({error:'Origin denied'})
+  const {maxPages}=req.body
+  if(maxPages!==undefined && (!Number.isSafeInteger(maxPages)||maxPages<1))
+    return res.status(400).json({error:"Invalid page count"})
   for(const list of [req.body.pending,req.body.seen]){
     if(list!==undefined && (!Array.isArray(list)||list.some(x=>typeof x!=='string')))
       return res.status(400).json({error:'Invalid crawl state'})

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Worker · Webwerkplaats</title>
+<link rel="stylesheet" href="/style.css">
+<header><div class="brand"><svg viewBox="0 0 40 40" width="36" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c33829"/><path d="M10 12h14l6 5-6 4H14l-4 7h14l6-5" fill="none" stroke="white" stroke-width="3"/></svg> Blood Worker</div><a href="https://github.com/Jasonmohab-ali/blood-worker" target="_blank" rel="noopener">GitHub ↗</a><button id="access">API-token</button></header>
+<main>
+<p class="label">WEBWERKPLAATS</p>
+<h1>Van website naar data<span>.</span></h1>
+<form id="job">
+<nav aria-label="Taak"><button type="button" aria-pressed="true" data-mode="scrape">Pagina ophalen</button><button type="button" aria-pressed="false" data-mode="crawl">Website crawlen</button><button type="button" aria-pressed="false" data-mode="search">Web doorzoeken</button></nav>
+<section class="fields">
+<label id="address"><span id="prompt">Webadres</span><input id="url" required type="text" placeholder="https://www.iana.org/" autocomplete="off"></label>
+<label id="output">Uitvoer<select id="format"><option value="markdown">Markdown</option><option value="scrape">Markdown + HTML + tekst</option><option value="text">Platte tekst</option><option value="html">HTML</option><option value="links">Links</option><option value="metadata">Metadata</option><option value="tables">Tabellen</option><option value="audit">SEO-controle</option><option value="screenshot">Screenshot</option><option value="changes">Wijzigingen</option></select></label>
+<label hidden id="limitbox">Aantal pagina’s<input type="number" id="limit" min="1" step="1" value="25" placeholder="Onbeperkt"></label>
+<button id="go">Ophalen →</button><button id="stop" type="button" hidden>Stoppen</button>
+</section>
+<div class="note"><button type="button" id="example">Voorbeeld invullen</button><span id="hint">Gebruik een openbaar webadres.</span></div>
+</form>
+<div class="bar"><h2>Resultaat</h2><button id="copy" disabled>Kopiëren</button><button id="save" disabled>Downloaden ↓</button></div>
+<article><div id="status" role="status">Klaar voor je eerste opdracht</div><div id="view"><div id="empty">Vul een adres in en kies wat je wilt ophalen.</div><pre id="result"></pre><img hidden id="shot" alt="Screenshot van de opgevraagde website"></div></article>
+<footer>Blood Worker &nbsp; / &nbsp; <a href="https://github.com/Jasonmohab-ali/blood-worker/tree/main/worker">Handleiding ↗</a></footer>
+</main>
+<dialog id="auth"><form id="login"><h2>API-token invoeren</h2><p>Gebruik het token van deze worker. Het blijft alleen in het geheugen van dit tabblad tot je de pagina vernieuwt of het token wist.</p><input required type="password" id="key" aria-label="API-token" autocomplete="off"><div class="bar"><button type="button" id="forget">Wissen</button><button type="button" id="cancel">Annuleren</button><button id="apply">Gebruiken</button></div></form></dialog>
+<script type="module" src="/app.js"></script></html>

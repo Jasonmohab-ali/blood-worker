@@ -34,3 +34,13 @@ test('table records', async () => {
     '<table><tr><th>Item</th><th>Price</th></tr><tr><td>Tea</td><td>15</td></tr><tr><td>Coffee</td><td>20</td></tr></table>')
   assert.equal(result[0].records[0].cells.Item,'Tea')
 })
+
+test('optional page budget preserves pending URLs for the next batch', async()=>{
+  const run=async()=>({markdown:'ok',links:['/a','/b']})
+  const first=await crawl(page,run,{maxPages:1})
+  assert.equal(first.data.length,1)
+  assert.equal(first.pending.length,2)
+  const second=await crawl(page,run,{pending:first.pending,seen:[page.href]})
+  assert.equal(second.data.length,2)
+  assert.deepEqual(second.pending,[])
+})

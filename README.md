@@ -13,6 +13,9 @@
 
 ## Snelstart
 
+Open na de deployment je eigen productie-URL voor de [Nederlandstalige webwerkplaats](worker/README.md#webwerkplaats). Je kunt daar pagina’s ophalen, crawls stoppen en resultaten downloaden.
+
+
 Je hebt Node.js, de Vercel CLI en een Vercel-account nodig. De browser draait op Linux x64. Gebruik alleen de map `worker` als projectmap op Vercel.
 
 ```bash
