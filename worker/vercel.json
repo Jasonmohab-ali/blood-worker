@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/","destination":"/index.json"}],"functions":{"api/render.js":{"maxDuration":30,"includeFiles":"node_modules/@context-dot-dev/{blood-browser-linux-x64/bin,tablextract/models}/**"}}}

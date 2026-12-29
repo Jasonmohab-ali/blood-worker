@@ -1,267 +1,109 @@
-# [![Blood Browser by Context.dev](docs/assets/banner.png)](https://link.context.dev/blood)
+<div align="center">
 
-<p align="center">
-  <b>A whole browser in one 26 MB file.</b><br>
-  Built for scraping and automation. Written from scratch in <a href="https://blood-lang.org">Blood</a>. No Chromium inside.
-</p>
+# Blood Worker
 
-<p align="center">
-  <a href="LICENSE"><img alt="MIT License" src="https://shieldcn.dev/badge/license-MIT.svg?size=xs&amp;variant=secondary"></a>
-  <a href="#quickstart"><img alt="Linux and macOS" src="https://shieldcn.dev/badge/platform-Linux_%26_macOS.svg?size=xs&amp;variant=secondary"></a>
-  <a href="https://blood-lang.org"><img alt="Written in Blood" src="https://shieldcn.dev/badge/written_in-Blood.svg?size=xs&amp;variant=secondary"></a>
-</p>
+**Zet een openbare webpagina om in Markdown, haal tabellen uit HTML of doorzoek een hele website met je eigen Vercel-worker.**
 
-<p align="center">
-  <a href="https://link.context.dev/linkedingh"><picture><source media="(max-width: 500px)" srcset="https://shieldcn.dev/badge/Follow_us_on_LinkedIn-0A66C2.svg?size=xs&amp;fontSize=9.25&amp;font=roboto&amp;padX=3&amp;iconSize=9&amp;gap=2&amp;logoColor=fff&amp;logo=ri:FaLinkedin"><img alt="Follow us on LinkedIn" src="https://shieldcn.dev/badge/Follow_us_on_LinkedIn-0A66C2.svg?size=xs&amp;logoColor=fff&amp;logo=ri:FaLinkedin"></picture></a>
-  <a href="https://link.context.dev/xgh"><picture><source media="(max-width: 500px)" srcset="https://shieldcn.dev/badge/Follow_us_on_X-000000.svg?size=xs&amp;fontSize=9.25&amp;font=roboto&amp;padX=3&amp;iconSize=9&amp;gap=2&amp;logoColor=fff&amp;logo=x"><img alt="Follow us on X" src="https://shieldcn.dev/badge/Follow_us_on_X-000000.svg?size=xs&amp;logoColor=fff&amp;logo=x"></picture></a>
-  <a href="https://link.context.dev/contextgh"><picture><source media="(max-width: 500px)" srcset="https://shieldcn.dev/badge/Visit_Context.dev-2563EB.svg?size=xs&amp;fontSize=9.25&amp;font=roboto&amp;padX=3&amp;iconSize=9&amp;gap=2&amp;logoColor=fff&amp;logo=data:image/svg%2Bxml;base64%2CPHN2ZyB2aWV3Qm94PSIwIDAgNzcyLjMyIDUzMS4yIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yODcuNTYsMEg3NDUuMjZBMjcuMDYsMjcuMDYsMCwwLDEsNzcyLjMyLDI3LjA2VjQ4NC43N0EyNy4wNiwyNy4wNiwwLDAsMSw3NDUuMjYsNTExLjgzSDI4NC41MUEyNC4wMSwyNC4wMSwwLDAsMSwyNjAuNSw0ODcuODJWMjcuMDZBMjcuMDYsMjcuMDYsMCwwLDEsMjg3LjU2LDBaTTI2MC41LDM1OC4yOGExNTMuNTUsMTUzLjU1LDAsMSwwLDMwNy4xLDBhMTUzLjU1LDE1My41NSwwLDEsMCwtMzA3LjEsMFoiLz48Y2lyY2xlIGN4PSIxNTMuNTUiIGN5PSIzNzcuNjQiIHI9IjE1My41NSIvPjwvc3ZnPg%3D%3D"><img alt="Visit Context.dev" src="https://shieldcn.dev/badge/Visit_Context.dev-2563EB.svg?size=xs&amp;logoColor=fff&amp;logo=data:image/svg%2Bxml;base64%2CPHN2ZyB2aWV3Qm94PSIwIDAgNzcyLjMyIDUzMS4yIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yODcuNTYsMEg3NDUuMjZBMjcuMDYsMjcuMDYsMCwwLDEsNzcyLjMyLDI3LjA2VjQ4NC43N0EyNy4wNiwyNy4wNiwwLDAsMSw3NDUuMjYsNTExLjgzSDI4NC41MUEyNC4wMSwyNC4wMSwwLDAsMSwyNjAuNSw0ODcuODJWMjcuMDZBMjcuMDYsMjcuMDYsMCwwLDEsMjg3LjU2LDBaTTI2MC41LDM1OC4yOGExNTMuNTUsMTUzLjU1LDAsMSwwLDMwNy4xLDBhMTUzLjU1LDE1My41NSwwLDEsMCwtMzA3LjEsMFoiLz48Y2lyY2xlIGN4PSIxNTMuNTUiIGN5PSIzNzcuNjQiIHI9IjE1My41NSIvPjwvc3ZnPg%3D%3D"></picture></a>
-</p>
+[![MIT](https://img.shields.io/badge/licentie-MIT-18794e)](LICENSE)
+[![Vercel](https://img.shields.io/badge/Vercel-Node.js-black)](worker/README.md)
 
-<p align="center">
-  <a href="#quickstart">Quickstart</a> ·
-  <a href="#what-its-for">What it's for</a> ·
-  <a href="#benchmarks">Benchmarks</a> ·
-  <a href="#commands">Commands</a> ·
-  <a href="#use-it-with-your-tools">Playwright &amp; friends</a> ·
-  <a href="#docs">Docs</a>
-</p>
+[Snelstart](#snelstart) · [Website crawlen](#website-crawlen) · [API](worker/README.md) · [Blood Browser](BLOOD-BROWSER.md)
 
-## Quickstart
+</div>
 
-With Node, there's nothing to install at all:
+## Snelstart
 
-```sh
-npx -y @context-dot-dev/blood-browser html example.com
+Je hebt Node.js, de Vercel CLI en een Vercel-account nodig. De browser draait op Linux x64. Gebruik alleen de map `worker` als projectmap op Vercel.
+
+```bash
+git clone https://github.com/Jasonmohab-ali/blood-worker.git
+cd blood-worker/worker
+vercel link
+vercel env add WORKER_TOKEN production
+vercel deploy --prod
 ```
 
-**Windows x64** — Download and review [install.ps1](https://github.com/context-dot-dev/blood-browser/releases/latest/download/install.ps1) from the latest release, then run it from the download directory in x64 PowerShell.
+Voer bij de vraag om een token een lang, willekeurig geheim in. Bewaar dit ook lokaal. Gebruik in Bash de productie-URL van je eigen deployment.
 
-```powershell
-.\install.ps1 -AddToPath
-blood-browser html example.com
+```bash
+export WORKER_URL=https://jouw-project.vercel.app
+read -rs -p "Worker-token: " WORKER_TOKEN
+export WORKER_TOKEN
+curl -fsS "$WORKER_URL/api/render" \
+  -H "Authorization: Bearer $WORKER_TOKEN" \
+  --json '{"url":"https://www.iana.org/","format":"markdown"}'
 ```
 
-The [Windows CLI](docs/WINDOWS.md) requires AVX2. To update, run the installer again.
+## Wat kun je ophalen?
 
-**Linux and macOS**
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/context-dot-dev/blood-browser/main/install.sh | sh
-```
-
-On Linux and macOS, the installer above enables a daily check for new releases in interactive terminals. At `Update now? [Y/n]`, press Enter to upgrade in place or type `n` to skip. Set `BLOOD_BROWSER_NO_UPDATE_NOTIFIER=1` to disable the check. CI and piped commands skip it automatically.
-
-Open a new terminal. Grab a page's HTML, after its JavaScript has run:
-
-```sh
-blood-browser html example.com
-```
-
-Take a screenshot:
-
-```sh
-blood-browser screenshot example.com -o page.png
-```
-
-That's it. No Chrome to download, no drivers, nothing else to install. The shell installer works on Linux (x64 with AVX2, or Arm64 with Armv8.2 dot-product instructions; glibc 2.28 or newer: Ubuntu 20.04, Debian 10, RHEL 8, Amazon Linux 2023) and on Macs with Apple silicon. Armv8.0 and Armv8.1 Arm64 machines, including Raspberry Pi 4, are not supported by the released binary; source builds for those CPUs have not been verified.
-
-Btw, since you're here already, mind dropping a star? [![Star on GitHub](https://img.shields.io/github/stars/context-dot-dev/blood-browser?style=social)](https://github.com/context-dot-dev/blood-browser)
-
-## What it's for
-
-- **Scraping.** Runs the page's JavaScript and hands you the finished HTML, text, links or JSON.
-- **Browser automation.** Click, type, log in, check out. Keep your Playwright, Puppeteer or Selenium scripts.
-- **Crawling at scale.** A 933-page crawl in 29 MB of memory. Headless Chromium took a whole gigabyte.
-- **Screenshots and PDFs.** From launch to picture in 20 milliseconds on a small page.
-- **AI agents.** An MCP server is built in, so Claude Code, Codex and Cursor can browse with it.
-
-## Benchmarks
-
-| | Blood Browser | Headless Chromium | |
-| --- | ---: | ---: | --- |
-| Memory to crawl 933 pages | 29 MB | 1,011 MB | **34x less** |
-| Time to crawl 933 pages | 3.8 s | 14.5 s | **3.8x faster** |
-| CPU time for that crawl | 1.3 s | 21.2 s | **16x less** |
-| 100 runs of a Puppeteer script | 0.58 s | 4.4 s | **7.6x faster** |
-| Launch to picture, small page | 20 ms | 144 ms | **7x faster** |
-| HTML from 240 real pages | 8.6 pages/s | 4.7 pages/s | **1.8x faster** |
-| Size on disk | 26 MB | 273 MB | **10x less** |
-
-<sub>Headless Chromium is `chrome-headless-shell` 151. The crawl and the Puppeteer script are public scripts, used unchanged. The gap is biggest on light pages. On heavy sites it shrinks, and Chrome wins some. <a href="docs/BENCHMARKS.md">Every number, and how to run them yourself</a>.</sub>
-
-For a CLI crawl, if the first link in `#nav` means the links you need are ready,
-add `--wait-until load --wait-for "#nav a"` to the `links` command below.
-This waits for a matching element after load instead of using the default
-`settled` check. If links arrive in batches, wait for a signal that the last
-batch is ready, or keep the default.
-
-## Commands
-
-| Goal | Example |
+| Doel | Waarde van `format` |
 | --- | --- |
-| Get the HTML | `blood-browser html example.com` |
-| Get clean Markdown | `blood-browser markdown example.com` |
-| List the links | `blood-browser links example.com` |
-| Pull out just the data you want | `blood-browser extract example.com --spec '{"about":"p"}'` |
-| Run JavaScript on the page | `blood-browser eval example.com --script 'document.title'` |
-| Take a full-page screenshot | `blood-browser screenshot example.com --full-page -o page.png` |
-| Save a PDF | `blood-browser pdf example.com -o page.pdf` |
-| Start a server for your scripts | `blood-browser serve` |
+| Leesbare tekst, broncode of alle drie tegelijk | `markdown`, `text`, `html`, `scrape` |
+| Links, metadata of ontbrekende SEO-velden | `links`, `metadata`, `audit` |
+| Tabellen of een PNG-afbeelding in Base64 | `tables`, `screenshot` |
+| Tekstwijzigingen vergelijken met een eerdere hash | `changes` |
+| Interne links volgen | `crawl` |
+| Zoeken via Context.dev met het veld `query` | `search` |
 
-`blood-browser --help` lists everything.
+## Website crawlen
 
-## Use it with your tools
+Voer dit vanuit de map `worker` uit met de variabelen uit de snelstart.
 
-| Works with | Run |
-| --- | --- |
-| **Playwright** | `blood-browser serve --cdp` |
-| **Puppeteer** | `blood-browser serve --cdp` |
-| **Selenium** | `blood-browser serve --webdriver` |
-| **MCP** (Claude Code, Codex, Cursor) | `blood-browser mcp` |
-| **Command line** | `blood-browser html example.com` |
-| **HTTP**, from any language | `blood-browser serve` |
-
-Start it, then change one line in the script you already have.
-
-**Playwright**
-
-```js
-const browser = await chromium.connectOverCDP('http://127.0.0.1:9222');
+```bash
+node ../tools/crawl.mjs https://books.toscrape.com/ > boeken.jsonl
 ```
 
-**Puppeteer**
+Elke regel bevat één pagina of foutmelding. De crawler volgt links met hetzelfde protocol, dezelfde host en dezelfde poort. Hij verwijdert dubbele URL’s en vraagt resterende pagina’s in volgende batches op.
 
-```js
-const browser = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222' });
-```
+Er is geen vast totaal aantal pagina’s. Dynamische filters en kalenders kunnen eindeloos nieuwe URL’s opleveren. Stop met Ctrl+C en houd je Vercel-verbruik in de gaten. Respecteer de toegangsregels en verzoeklimieten van de website.
 
-**Selenium**
+## Zelf bijdragen
 
-```python
-browser = webdriver.Remote('http://127.0.0.1:9222', options=webdriver.ChromeOptions())
-```
+Draai op Linux x64 in de map `worker` eerst `npm ci` en daarna `npm test`. Voeg bij een bugmelding een openbare voorbeeldpagina toe en laat tokens weg.
 
-**MCP**, for Claude Code and Codex (they start it themselves)
+De worker gebruikt de gepubliceerde Linux-versie van [Blood Browser](https://github.com/context-dot-dev/blood-browser) en [Tablextract](https://github.com/context-dot-dev/tablextract). De browserbroncode is gebaseerd op commit `39f1214`. De zoekfunctie verstuurt de zoekterm naar Context.dev. [Bekijk de bronnen](worker/SOURCES.md).
 
-```sh
-claude mcp add blood-browser -- "$(command -v blood-browser)" mcp
-codex mcp add blood-browser -- "$(command -v blood-browser)" mcp
-```
+Dit project valt onder de [MIT-licentie](LICENSE). Voor onderdelen van derden gelden [aanvullende voorwaarden](THIRD-PARTY.md).
 
-In one click: [Cursor](https://cursor.com/en/install-mcp?name=blood-browser&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBjb250ZXh0LWRvdC1kZXYvYmxvb2QtYnJvd3NlciIsIm1jcCJdfQ%3D%3D) or [VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=blood-browser&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40context-dot-dev/blood-browser%22%2C%22mcp%22%5D%7D). In Claude Code: `/plugin install blood-browser --marketplace context-dot-dev/blood-browser`. These run it through npx, so there's nothing to install first.
+## Made by
 
-**HTTP**
+[Jason Mohab-Ali](https://jasonmohabali.nl) · [AI Buildprint](https://aibuildprint.nl/gratis) · [Geef dit project een ster op GitHub](https://github.com/Jasonmohab-ali/blood-worker)
 
-```sh
-curl http://127.0.0.1:9222/v1/html -H 'Content-Type: application/json' -d '{"url":"https://example.com"}'
-```
+<a href="https://jasonmohabali.nl"><img src="docs/images/buttons/website.gif" height="44" alt="Website van Jason Mohab-Ali"></a>
+<a href="https://www.youtube.com/@jasonmohabali"><img src="docs/images/buttons/youtube.gif" height="44" alt="YouTube"></a>
+<a href="https://www.instagram.com/jasonmohabali/"><img src="docs/images/buttons/instagram.gif" height="44" alt="Instagram"></a>
+<a href="https://www.linkedin.com/in/jasonmohab-ali/"><img src="docs/images/buttons/linkedin.gif" height="44" alt="LinkedIn"></a>
+<a href="https://www.tiktok.com/@jason.mohabali"><img src="docs/images/buttons/tiktok.gif" height="44" alt="TikTok"></a>
+<a href="https://www.threads.com/@jasonmohabali"><img src="docs/images/buttons/threads.gif" height="44" alt="Threads"></a>
+<a href="https://aibuildprint.nl"><img src="docs/images/buttons/ai-buildprint.gif" height="44" alt="AI Buildprint"></a>
+<a href="https://github.com/Jasonmohab-ali/blood-worker"><img src="docs/images/buttons/star.gif" height="44" alt="Geef dit project een ster op GitHub"></a>
 
-<details>
-<summary><b>Full example scripts</b></summary>
+De acht knoppen komen uit [Prestige Player](https://github.com/Jasonmohab-ali/prestige-player) en vallen onder de [MIT-licentie](docs/images/buttons/LICENSE).
 
-### Playwright
+<!-- jason-projects:start -->
 
-Save it as `playwright.mjs`, then run `npm install playwright-core` and `node playwright.mjs`.
+## Meer projecten van Jason Mohab-Ali
 
-```js
-import { chromium } from 'playwright-core';
+| [AI Buildprint](https://aibuildprint.nl) | [Prestige Player](https://github.com/Jasonmohab-ali/prestige-player) |
+| :---: | :---: |
+| <a href="https://aibuildprint.nl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/ai-buildprint.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/ai-buildprint.gif" alt="Volg een offerteaanvraag van invoer via controle naar resultaat." width="420"></picture></a> | <a href="https://github.com/Jasonmohab-ali/prestige-player"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/prestige-player.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/prestige-player/1c5632268c1dbc83f652e33fc093d13f0b641ff3/docs/images/demo.gif" alt="Zoek een woord in de ondertiteling, kies een hoofdstuk en wissel van spelerstijl." width="420"></picture></a> |
 
-const browser = await chromium.connectOverCDP('http://127.0.0.1:9222');
-const page = await browser.newPage();
-await page.goto('https://example.com');
-console.log(await page.title());
-await page.screenshot({ path: 'page.png' });
-await browser.close();
-```
+| [AI Buildprint Studio](https://studio.aibuildprint.nl) | [AI Buildprint Agent](https://agent.aibuildprint.nl) |
+| :---: | :---: |
+| <a href="https://studio.aibuildprint.nl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/studio.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/studio.gif" alt="Kies een offertetool en bekijk de voorbeeldapps van Studio." width="420"></picture></a> | <a href="https://agent.aibuildprint.nl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/agent.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/agent.gif" alt="Wissel tussen een conceptmail, een afspraak en een offerte." width="420"></picture></a> |
 
-### Puppeteer
+| [AI Buildprint MCP’s](https://aibuildprint.nl/gratis/mcp) | [Jason Mohab-Ali](https://jasonmohabali.nl) |
+| :---: | :---: |
+| <a href="https://aibuildprint.nl/gratis/mcp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/mcp.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/mcp.gif" alt="Bekijk de uitleg over MCP-servers en de verwijzing naar Notion." width="420"></picture></a> | <a href="https://jasonmohabali.nl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/jason.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/jason.gif" alt="Open de menu’s Software en Cases op de website van Jason." width="420"></picture></a> |
 
-Save it as `puppeteer.mjs`, then run `npm install puppeteer-core` and `node puppeteer.mjs`.
+| [Servicedesk](https://jasonmohabali.dev) | [SEOs.studio](https://seos.studio) |
+| :---: | :---: |
+| <a href="https://jasonmohabali.dev"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/servicedesk.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/servicedesk.gif" alt="Kies automatisering en bekijk de vraag over de gewenste startdatum." width="420"></picture></a> | <a href="https://seos.studio"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/seos.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/seos.gif" alt="Bekijk de voorbeeldscore van een homepage en de bijbehorende controles." width="420"></picture></a> |
 
-```js
-import puppeteer from 'puppeteer-core';
+| [FirstReply.nl](https://firstreply.nl) | [1Creation.app](https://1creation.app) |
+| :---: | :---: |
+| <a href="https://firstreply.nl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/firstreply.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/firstreply.gif" alt="Bekijk de voorbeeldinbox met gesprekken en klantgegevens." width="420"></picture></a> | <a href="https://1creation.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/1creation.png"><img src="https://raw.githubusercontent.com/Jasonmohab-ali/anti-slop-nl/a8d215836973904af6789e1c68da430fc8729b07/docs/images/screens/1creation.gif" alt="Bekijk de voorbeeldpagina en de onderdelen van de werkruimte." width="420"></picture></a> |
 
-const browser = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222' });
-const page = await browser.newPage();
-await page.goto('https://example.com');
-console.log(await page.title());
-await page.screenshot({ path: 'page.png' });
-await browser.close();
-```
+[Prestige Player](https://github.com/Jasonmohab-ali/prestige-player) · [Big Buck Bunny](https://peach.blender.org/) © Blender Foundation · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
-### Selenium
-
-Save it as `page.py`, then run `python3 -m venv venv`, `venv/bin/pip install selenium` and `venv/bin/python page.py`.
-
-```python
-from selenium import webdriver
-
-browser = webdriver.Remote('http://127.0.0.1:9222', options=webdriver.ChromeOptions())
-browser.get('https://example.com')
-print(browser.title)
-browser.save_screenshot('page.png')
-browser.quit()
-```
-
-</details>
-
-## Docker
-
-```sh
-docker run --rm ghcr.io/context-dot-dev/blood-browser html example.com
-docker run --rm -p 127.0.0.1:9222:9222 -e BLOOD_BROWSER_TOKEN=secret ghcr.io/context-dot-dev/blood-browser
-```
-
-Connect to `ws://127.0.0.1:9222/?token=secret`. Pick your own token, and never open that port to the internet.
-
-## Good to know
-
-It's early, and it's moving fast. Not there yet:
-
-- **Audio and video** don't play.
-- **Sites that block bots** will block this one too. It gives its own name and doesn't hide.
-- **Very heavy web apps** can be slow.
-- **Windows x64** has an experimental [native CLI build](#windows-x64). For the full CLI use WSL or Docker. Intel Macs can use Docker.
-- **It hasn't had a security audit.** Don't open pages you don't trust on a machine with secrets.
-
-[What works and what doesn't](docs/SUPPORT.md) · [How close it gets to Chrome](docs/CONFORMANCE.md)
-
-## Docs
-
-[Commands](apps/web/content/docs/cli.mdx) · [HTTP](apps/web/content/docs/http-api.mdx) · [Playwright](apps/web/content/docs/playwright.mdx) · [Puppeteer](apps/web/content/docs/puppeteer.mdx) · [Selenium](apps/web/content/docs/selenium.mdx) · [MCP](apps/web/content/docs/mcp.mdx) · [AI agent](apps/web/content/docs/agent.mdx) · [Scraping guide](apps/web/content/docs/guides/scraping.mdx) · [Servers](apps/web/content/docs/server.mdx) · [Troubleshooting](apps/web/content/docs/about/troubleshooting.mdx)
-
-## Build from source
-
-### Windows x64
-
-The release workflow cross-compiles the Windows executable on Linux with the pinned
-Blood compiler, Clang, LLD and MinGW-w64, then tests it on Windows Server 2025.
-See [build and test instructions](docs/WINDOWS.md#build-and-test).
-
-The [Windows release](docs/WINDOWS.md) processes multiple URLs sequentially. The worker
-pool, servers, MCP, agent and saved scripts still need Unix process support.
-
-### Linux and macOS
-
-<details>
-<summary>Four lines and a coffee.</summary>
-
-On Ubuntu 24.04, with 20 GB of memory and swap together:
-
-```sh
-sudo apt-get install clang-18 lld-18 curl git ca-certificates fonts-liberation
-gh repo clone context-dot-dev/blood-browser && cd blood-browser
-./install.sh doctor
-./install.sh build
-```
-
-On another system, `doctor` names the packages it needs. [How the code is laid out](docs/ARCHITECTURE.md)
-
-</details>
-
-## License
-
-[MIT](LICENSE). Fork it, change it, make it better. Fonts and other third-party files keep [their own terms](THIRD-PARTY.md).
-
-**Why it exists:** we're [Context.dev](https://link.context.dev/blood), and we wanted to see if our web crawler could run faster on far fewer resources. So we built it a browser.
-
+<!-- jason-projects:end -->
